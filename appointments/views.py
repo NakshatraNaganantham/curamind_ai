@@ -1,4 +1,15 @@
-from django.http import HttpResponse
+from django.shortcuts import render
+from .models import Appointment
+from records.models import MedicalRecord
 
 def home(request):
-    return HttpResponse("Welcome to Curamind AI Hospital System")
+
+    appointments = Appointment.objects.all()
+    records = MedicalRecord.objects.all()
+
+    context = {
+        "appointments": appointments,
+        "records": records
+    }
+
+    return render(request, "home.html", context)

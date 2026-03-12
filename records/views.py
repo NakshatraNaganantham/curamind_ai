@@ -1,3 +1,9 @@
-from django.shortcuts import render
+from django.http import JsonResponse
 
-# Create your views here.
+def ai_test(request):
+    result = {
+        "patient": "Test Patient",
+        "risk": "High",
+        "suggestion": "Immediate doctor consultation required"
+    }
+    return JsonResponse(result)
